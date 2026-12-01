@@ -10,47 +10,82 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      # 1. Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      # 2. Setup Java
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
-      # Updated Android SDK setup
-      - uses: android-actions/setup-android@v4
+      # 3. Setup Android SDK
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
         with:
           packages: platform-tools
 
+      # 4. Install Linux dependencies required by Tauri and GTK
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            curl \
+            wget \
+            file \
+            pkg-config \
+            libglib2.0-dev \
+            libwebkit2gtk-4.1-dev \
+            libxdo-dev \
+            libssl-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev
+
+      # 5. Install Android NDK
       - name: Install NDK
         run: |
           sdkmanager --install "ndk;27.2.12479018"
           echo "NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
 
-      - uses: dtolnay/rust-toolchain@stable
+      # 6. Setup Rust and Android compilation targets
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
 
-      - uses: Swatinem/rust-cache@v2
+      # 7. Cache Rust dependencies
+      - name: Cache Rust
+        uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
 
+      # 8. Run Rust unit tests
       - name: Rust unit tests
         working-directory: src-tauri
         run: cargo test --lib
 
-      - name: Install tauri-cli
+      # 9. Install Tauri CLI
+      - name: Install Tauri CLI
         run: cargo install tauri-cli --version "^2" --locked
 
-      - name: Icons + Android project
+      # 10. Generate icons and initialize Android project
+      - name: Icons and Android project
         run: |
           cargo tauri icon app-icon.png
           cargo tauri android init
 
-      - name: Build APK (debug-signed, installable)
+      # 11. Build Android APK
+      - name: Build APK
         run: cargo tauri android build --apk --debug --target aarch64
 
-      - uses: actions/upload-artifact@v4
+      # 12. Upload generated APK
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
         with:
           name: SpendScope-apk
           path: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
