@@ -27,7 +27,7 @@ jobs:
         with:
           packages: platform-tools
 
-      # 4. Install Linux dependencies required by Tauri and GTK
+      # 4. Install Linux dependencies
       - name: Install Linux dependencies
         run: |
           sudo apt-get update
@@ -51,7 +51,7 @@ jobs:
           echo "NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
 
-      # 6. Setup Rust and Android compilation targets
+      # 6. Setup Rust
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -63,26 +63,28 @@ jobs:
         with:
           workspaces: src-tauri
 
-      # 8. Run Rust unit tests
+      # 8. Install Tauri CLI BEFORE generating icons
+      - name: Install Tauri CLI
+        run: cargo install tauri-cli --version "^2" --locked
+
+      # 9. Generate icons BEFORE Rust tests
+      - name: Generate Tauri icons
+        run: cargo tauri icon app-icon.png
+
+      # 10. Run Rust unit tests
       - name: Rust unit tests
         working-directory: src-tauri
         run: cargo test --lib
 
-      # 9. Install Tauri CLI
-      - name: Install Tauri CLI
-        run: cargo install tauri-cli --version "^2" --locked
+      # 11. Initialize Android project
+      - name: Initialize Android project
+        run: cargo tauri android init
 
-      # 10. Generate icons and initialize Android project
-      - name: Icons and Android project
-        run: |
-          cargo tauri icon app-icon.png
-          cargo tauri android init
-
-      # 11. Build Android APK
+      # 12. Build APK
       - name: Build APK
         run: cargo tauri android build --apk --debug --target aarch64
 
-      # 12. Upload generated APK
+      # 13. Upload APK
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
