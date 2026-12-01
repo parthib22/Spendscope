@@ -1,0 +1,46 @@
+{
+  "insights": {
+    "headline": "Zepto and rent ran your month — everything else stayed small.",
+    "summary": "You spent ₹30,575 across 108 transactions, of which ₹11,500 was rent. Quick commerce alone took ₹8,129 (43% of flexible spend), mostly Zepto at ₹5,537 over 18 orders. Spending cooled sharply after the first week.",
+    "archetype": {
+      "title": "The 10-Minute Delivery Loyalist",
+      "emoji": "⚡",
+      "description": "22 quick-commerce orders in 30 days, plus 20 food-delivery orders. Your phone is basically your kitchen."
+    },
+    "health_score": 64,
+    "health_reason": "Good restraint on big-ticket items, held back by frequent small impulse orders and a cluster of late-night spends.",
+    "insights": [
+      { "title": "Quick commerce is your #1 leak", "emoji": "🛵", "body": "Zepto, Blinkit and Instamart add up to ₹8,129 over 22 orders — an average of ₹369 each.", "severity": "warn", "metric": "₹8,129" },
+      { "title": "Week 1 was the spike", "emoji": "📈", "body": "Nov 1–7 flexible spend hit ₹7,636, nearly double any later week; Nov 2 alone was ₹2,961.", "severity": "info", "metric": "₹7,636" },
+      { "title": "Death by a thousand tiny buys", "emoji": "🪙", "body": "46 purchases under ₹100 (43% of all transactions) added up to ₹1,372.", "severity": "info", "metric": "46 buys" },
+      { "title": "Night-owl spending", "emoji": "🌙", "body": "8 purchases between midnight and 5 AM cost ₹1,655, including ₹425 at The Calcutta Bar.", "severity": "warn", "metric": "₹1,655" },
+      { "title": "You love a 6 PM top-up", "emoji": "🕕", "body": "6 PM is your peak spending hour at ₹3,887 — tea, groceries and delivery all cluster there.", "severity": "info", "metric": "6 PM" },
+      { "title": "Subscriptions are lean", "emoji": "🎧", "body": "Apple Music and YouTube Premium cost just ₹228 combined — a tidy footprint.", "severity": "good", "metric": "₹228" },
+      { "title": "A no-spend day exists", "emoji": "🧘", "body": "Nov 11 had zero spending. Stretching that to two days a week would meaningfully shrink your total.", "severity": "good", "metric": "1 day" }
+    ],
+    "savings": [
+      { "title": "Bundle Zepto into one weekly order", "body": "Cutting 18 Zepto orders to 6 bigger ones also dodges repeat handling fees and impulse add-ons.", "monthly_saving": 1500 },
+      { "title": "Cook twice more a week", "body": "20 delivery orders at about ₹130 each; replacing 8 with home meals saves roughly ₹1,000.", "monthly_saving": 1000 },
+      { "title": "Midnight cut-off", "body": "Setting a rule of no orders after 11 PM would remove most of the ₹1,655 night spend.", "monthly_saving": 800 }
+    ],
+    "budget": [
+      { "category": "Quick Commerce", "current": 8129, "suggested": 5500, "reason": "Batch into weekly runs" },
+      { "category": "Food Delivery", "current": 2634, "suggested": 1800, "reason": "Six fewer orders" },
+      { "category": "Eating Out", "current": 2346, "suggested": 2300, "reason": "Already reasonable" },
+      { "category": "Tea & Snacks", "current": 569, "suggested": 500, "reason": "Small but constant" }
+    ],
+    "next_month_estimate": 27200,
+    "forecast_note": "Assumes the same ₹11,500 rent and quick-commerce dropping about a third if the later-month pace holds.",
+    "fun_facts": [
+      "You paid for lunch at the same ₹110–184 price point 7 times — a very consistent meal habit.",
+      "Your single priciest non-rent purchase was ₹2,170 on Zepto on Nov 2.",
+      "Mondays are your most expensive weekday at ₹5,496."
+    ],
+    "challenge": {
+      "title": "The 3-Zepto Month",
+      "body": "Limit yourself to 3 quick-commerce orders in the next 30 days and log the savings."
+    },
+    "recategorizations": [{ "merchant": "Omega", "category": "Nightlife" }]
+  },
+  "overrides": { "omega": "Nightlife" }
+}

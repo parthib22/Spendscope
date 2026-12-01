@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#070813">
+<title>SpendScope</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main id="app">
+  <!-- ───────── landing / upload ───────── -->
+  <section id="home" class="screen">
+    <button class="icon-btn home-gear" data-act="settings" aria-label="Settings">⚙︎</button>
+    <div class="home-inner">
+      <div class="logo-orb" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7cff"/><stop offset=".5" stop-color="#ff5d8f"/><stop offset="1" stop-color="#ffb547"/></linearGradient></defs>
+          <circle class="orb-ring r1" cx="60" cy="60" r="52" fill="none" stroke="url(#lg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="230 100"/>
+          <circle class="orb-ring r2" cx="60" cy="60" r="36" fill="none" stroke="url(#lg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="120 110" opacity=".7"/>
+          <circle class="orb-ring r3" cx="60" cy="60" r="20" fill="none" stroke="url(#lg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="50 76" opacity=".5"/>
+        </svg>
+      </div>
+      <h1 class="brand">Spend<span>Scope</span></h1>
+      <p class="tag">Drop in a CSV of your expenses.<br>Get a month you can actually <em>see</em>.</p>
+
+      <button id="drop" class="drop" data-act="pick">
+        <span class="drop-ring"></span>
+        <span class="drop-icon">⤒</span>
+        <b>Choose your CSV</b>
+        <small>amount · comment · commit_time</small>
+      </button>
+      <button class="ghost" data-act="sample">✦ Try with sample data</button>
+      <p class="fine">Your file is analysed on-device. Only a compact summary is sent to Gemini, and only when you ask for AI insights.</p>
+    </div>
+  </section>
+
+  <!-- ───────── main app ───────── -->
+  <section id="main" class="screen hidden">
+    <header class="topbar">
+      <div class="mini-brand">Spend<span>Scope</span></div>
+      <div class="top-actions">
+        <button class="icon-btn" data-act="pick" aria-label="Load another CSV">＋</button>
+        <button class="icon-btn" data-act="settings" aria-label="Settings">⚙︎</button>
+      </div>
+    </header>
+    <div id="preview-banner" class="banner hidden">Browser preview — showing bundled sample data. Install the APK for real CSVs &amp; Gemini.</div>
+    <div id="tabs">
+      <div id="tab-overview" class="tab"></div>
+      <div id="tab-insights" class="tab hidden"></div>
+      <div id="tab-patterns" class="tab hidden"></div>
+      <div id="tab-ask" class="tab hidden"></div>
+    </div>
+    <nav id="nav">
+      <i id="nav-pill"></i>
+      <button data-tab="overview" class="on"><svg viewBox="0 0 24 24"><path d="M12 3v9h9A9 9 0 1 1 12 3z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span>Overview</span></button>
+      <button data-tab="insights"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Insights</span></button>
+      <button data-tab="patterns"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Patterns</span></button>
+      <button data-tab="ask"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Ask</span></button>
+    </nav>
+  </section>
+</main>
+
+<div id="story" class="hidden"></div>
+
+<div id="sheet" class="hidden">
+  <div class="sheet-bg" data-act="close-sheet"></div>
+  <div class="sheet-card">
+    <div class="grab"></div>
+    <h3>Settings</h3>
+    <label>Gemini API key
+      <div class="keyrow"><input id="set-key" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…"><button id="key-eye" type="button" class="icon-btn sm">👁</button></div>
+      <small>Stored only on this device. Get one free at aistudio.google.com/apikey</small>
+    </label>
+    <label>Gemini model
+      <select id="set-model-sel"></select>
+      <input id="set-model-custom" class="hidden" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="type any model id, e.g. gemini-3.8-flash">
+      <button type="button" id="models-refresh" class="ghost sm">↻ Load models available to my key</button>
+      <small id="models-status">Auto picks the newest Flash model your key can use. If a model is ever retired, the app switches to a working one by itself.</small>
+    </label>
+    <label>Currency symbol
+      <select id="set-cur"><option>₹</option><option>$</option><option>€</option><option>£</option><option>¥</option><option>د.إ</option></select>
+    </label>
+    <div class="sheet-actions">
+      <button class="ghost danger" data-act="clear">Clear saved data</button>
+      <button class="primary" data-act="save-settings">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+<input type="file" id="file" accept=".csv,text/csv,text/comma-separated-values,application/vnd.ms-excel,text/plain" hidden>
+<script src="app.js"></script>
+</body>
+</html>
