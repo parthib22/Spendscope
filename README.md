@@ -14,6 +14,8 @@ Drop in a CSV (`amount, comment, commit_time`) and get:
 
 **Option A — no local Android setup: GitHub Actions.** Push this folder to a GitHub repo, open *Actions → Build Android APK → Run workflow*, download the `SpendScope-apk` artifact, and install it on your phone (allow "install unknown apps").
 
+**Option A2 — Windows, one double-click.** Keep `build.bat` in this project folder and run it. It installs JDK, Android SDK/NDK, Rust and the Tauri CLI into `C:\SpendScope-build` (needs Visual Studio C++ Build Tools) and writes `SpendScope.apk` next to it.
+
 **Option B — locally.** Install Rust, JDK 17, Android Studio (SDK + NDK 27.2.12479018), then:
 
 ```bash
