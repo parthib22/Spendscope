@@ -1,10 +1,10 @@
 # SpendScope
 
-AI-powered expense analytics for Android. Rust core + Tauri 2 shell + hand-built animated UI + Gemini.
+AI-powered expense analytics for Android. Rust core + Tauri 2 shell + minimal hand-built UI (Instrument Serif + Inter) + Gemini.
 
 Drop in a CSV (`amount, comment, commit_time`) and get:
 
-- **Overview** — animated total, fixed-vs-flexible split, category donut (rent toggle), scrubbable daily/cumulative chart, top merchants, biggest buys
+- **Overview** — animated total, fixed-vs-flexible split, category breakdown (rent toggle), scrubbable daily/cumulative chart, top merchants, biggest buys
 - **Story mode** — a swipeable "Wrapped"-style replay of your month
 - **Insights (Gemini)** — headline, spender persona, habits score, 6–8 insights, savings ideas, suggested budget, forecast, 30-day challenge. Gemini also categorises merchants the rules couldn't.
 - **Patterns** — 24-hour spending clock, week × hour heatmap, weekday and week-over-week bars, measured habits (small purchases, late-night spend, quick-commerce share)
@@ -64,3 +64,7 @@ cd ui && python3 -m http.server 8000      # open http://localhost:8000/?mock
 ```
 
 Preview mode serves bundled data and canned insights (flagged by a banner). Inside the real app, all data comes from Rust and Gemini.
+
+## Fonts
+
+Headings use Instrument Serif; body text uses the system San Francisco font on Apple devices and bundled Inter elsewhere (SF can't be redistributed in an Android APK). Both bundled fonts are SIL OFL; licences are in `ui/fonts/`.
